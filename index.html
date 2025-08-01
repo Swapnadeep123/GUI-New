@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengali Character Recognition Workflow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Online Bengali Handwritten Character Recognition</h1>
+        
+        <div class="workflow-section" id="upload-section">
+            <h2>Step 1: Upload Dataset</h2>
+            <div class="action-group">
+                <input type="file" id="dataset-upload" accept=".zip">
+                <label for="dataset-upload" class="custom-file-upload">Upload Dataset (.zip)</label>
+            </div>
+            <div id="dataset-upload-status" class="status-message"></div>
+        </div>
+
+        <div class="workflow-section" id="preprocessing-section" style="display:none;">
+            <h2>Step 2: Preprocessing</h2>
+            <div class="action-group">
+                <button id="preprocess-button">Start Preprocessing</button>
+            </div>
+            <div id="preprocessing-output-panel" class="output-panel">Preprocessing summary will appear here.</div>
+        </div>
+
+        <div class="workflow-section" id="feature-extraction-section" style="display:none;">
+            <h2>Step 3: Feature Extraction & Model Training</h2>
+            <div class="action-group">
+                <button id="feature-extract-button">Start Feature Extraction & Training</button>
+            </div>
+        </div>
+
+        <div class="workflow-section" id="live-output-section" style="display:none;">
+            <h2>Live Workflow Output:</h2>
+            <pre id="training-log">Workflow logs will appear here...</pre>
+        </div>
+
+        <div class="workflow-section" id="final-output-section" style="display:none;">
+            <h2>Final Workflow Summary:</h2>
+            <div id="final-output-panel" class="output-panel">No final output yet.</div>
+        </div>
+
+        <div class="workflow-section" id="prediction-section" style="display:none;">
+            <h2>Step 4: Test the Trained Model</h2>
+            <div class="action-group">
+                <input type="file" id="image-upload" accept="image/*">
+                <label for="image-upload" class="custom-file-upload">Choose Image for Prediction</label>
+            </div>
+            <div class="output-section">
+                <div class="accuracy-container">
+                    <h2>Prediction Certainty</h2>
+                    <p id="accuracy-output">N/A</p>
+                </div>
+                <div class="prediction-container">
+                    <h2>Predicted Letter</h2>
+                    <div id="image-output"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #ece9e6, #ffffff); /* Soft gradient background */
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* More pronounced shadow */
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+h1 {
+    color: #2c3e50; /* Darker, professional blue-grey */
+    margin-bottom: 35px;
+    font-weight: 700;
+    font-size: 2.2em;
+}
+
+.workflow-section {
+    background-color: #f8f9fa; /* Light grey background for sections */
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: #34495e; /* Slightly lighter than h1 */
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 1.5em;
+}
+
+.action-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Increased gap */
+}
+
+#dataset-upload, #image-upload {
+    display: none;
+}
+
+.custom-file-upload {
+    background-color: #007bff; /* Primary blue */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,123,255,0.2);
+}
+
+.custom-file-upload:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+button {
+    background-color: #5ed01c; /* Success green */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(40,167,69,0.2);
+}
+
+button:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+#training-log {
+    background-color: #212529; /* Dark background for logs */
+    color: #28a745; /* Green text for logs */
+    font-family: 'Fira Code', 'Courier New', monospace; /* Monospace font for code/logs */
+    text-align: left;
+    padding: 18px;
+    border-radius: 8px;
+    height: 350px; /* Slightly taller */
+    overflow-y: scroll;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #343a40;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.output-panel {
+    background-color: #e9ecef; /* Light grey for output panels */
+    padding: 18px;
+    border-radius: 8px;
+    text-align: left;
+    min-height: 60px;
+    color: #333;
+    margin-top: 15px;
+    border: 1px solid #ced4da;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    line-height: 1.6;
+}
+
+.status-message {
+    margin-top: 12px;
+    font-size: 0.95em;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.status-message.success {
+    color: #155724; /* Dark green text */
+    background-color: #d4edda; /* Light green background */
+    border: 1px solid #c3e6cb;
+}
+
+.status-message.error {
+    color: #721c24; /* Dark red text */
+    background-color: #f8d7da; /* Light red background */
+    border: 1px solid #f5c6cb;
+}
+
+.status-message.info {
+    color: #004085; /* Dark blue text */
+    background-color: #cce5ff; /* Light blue background */
+    border: 1px solid #b8daff;
+}
+
+.output-section {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+    gap: 20px;
+}
+
+.accuracy-container, .prediction-container {
+    flex: 1; /* Distribute space evenly */
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.accuracy-container h2, .prediction-container h2 {
+    font-size: 1.2em;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+#accuracy-output {
+    font-size: 1.8em; /* Larger for emphasis */
+    color: #007bff;
+    font-weight: 700;
+}
+
+#image-output {
+    width: 180px; /* Slightly larger */
+    height: 180px;
+    border: 2px dashed #a0a0a0; /* Softer dashed border */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+    color: #888;
+    border-radius: 8px;
+    overflow: hidden; /* Ensure image fits */
+}
+
+#image-output img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Ensure image scales properly */
+}
